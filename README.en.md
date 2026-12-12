@@ -2,7 +2,11 @@
 
 [中文](README.md) · [Project index](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.en.md) · [Live demo](https://andyzhang666666.github.io/pricing-model-sim/)
 
-When comparing unlocks and subscriptions, are we still counting the same users?
+**After a switch to subscriptions, are we still comparing the same people?**
+
+Hold the starting cohort and retention curve fixed. Compare unlocks, subscriptions and a hybrid over 12 months. Vary one parameter to find where their ranking changes. A month-end switch starts billing next month. No payback within this window says nothing about later months.
+
+This is a conditional model. Run `npm run test-model` to check the calculation and its boundaries.
 
 ![Actual Pricing Model Sim interface](docs/assets/pricing-preview.jpg)
 

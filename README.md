@@ -2,7 +2,11 @@
 
 [在线体验](https://andyzhang666666.github.io/pricing-model-sim/) · [English](README.en.md) · [作品索引](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.md)
 
-从单次解锁改成订阅，比较的还是同一批用户吗？
+**把单次解锁改成订阅，最后比较的还是同一批人吗？**
+
+先固定新增用户与留存曲线，看 12 个月里单次、订阅、混合三种机制的现金流。再到「敏感性分析」，只改一个参数，找出机制排序发生变化的临界点。月末转订阅的人从次月开始计费。如果窗口内没回本，结果也只说明这 12 个月。
+
+这是条件推演。用 `npm run test-model` 检查模型和边界。
 
 ![Pricing Model Sim · 付费机制模拟器的实际产品界面](docs/assets/pricing-preview.jpg)
 
