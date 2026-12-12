@@ -17,6 +17,8 @@ import {
   ReferenceLine,
 } from "recharts";
 import { MECHANISMS, MECHANISM_LABELS } from "@/lib/model";
+import {useState} from "react";
+import {simulateAll} from "@/lib/model";
 import DataTable from "./data-table";
 
 const COLOR = { unlock: "#1d5fbf", subscription: "#283a46", hybrid: "#6b747b" };
@@ -47,6 +49,32 @@ function Slider({ label, hint, value, min, max, step, onChange, format }) {
   );
 }
 
+function PriceTrial({sim,order,setParam}){
+  const initial=sim.params.subscription.monthlyPrice;
+  const [price,setPrice]=useState(initial);
+  // The trial takes the same retention curve and every other working assumption.
+  const trial=simulateAll(sim.ctx.retention,{...sim.params,subscription:{...sim.params.subscription,monthlyPrice:price}});
+  const rank=MECHANISMS.slice().sort((a,b)=>trial.results[b].summary.ltv12-trial.results[a].summary.ltv12);
+  const ranking=state=>state.map(id=>SHORT[id]+' ¥'+fmt(trial.results[id].summary.ltv12)).join(" / ");
+  const changed=rank.some((m,i)=>m!==order[i]);
+  return <section className="price-trial">
+    <div>
+      <strong>只改包月月费，12 个月 LTV 排序会变吗？</strong>
+      <label>¥{initial} → <b>¥{price}</b>
+        <input type="range" aria-label="仅试算包月月费" min={0} max={80} step={1} value={price} onChange={e=>setPrice(+e.target.value)}/>
+      </label>
+      <button type="button" onClick={()=>setPrice(price===initial?(initial<30?60:5):initial)}>{price===initial?'试试 ¥'+(initial<30?60:5):'恢复当前月费'}</button>
+      {price!==initial&&<button type="button" onClick={()=>setParam("subscription","monthlyPrice",price)}>带入下方模型</button>}
+    </div>
+    <div aria-live="polite">
+      <b>{price===initial?"当前假设":changed?"排序改变":"排序保持"}</b>
+      <p>基准 · {order.map(id=>SHORT[id]+' ¥'+fmt(sim.results[id].summary.ltv12)).join(" / ")}</p>
+      <p className="price-order">试算 · {ranking(rank)}</p>
+      <small>沿用当前留存曲线与转化率。现实中涨价可能改变两者，这里只测价格影响。</small>
+    </div>
+  </section>
+}
+
 export default function Compare({ sim, params, setParam }) {
   const { results, verdict } = sim;
   const order = MECHANISMS.slice().sort(
@@ -66,6 +94,7 @@ export default function Compare({ sim, params, setParam }) {
 
   return (
     <div className="grid">
+      <PriceTrial key={params.subscription.monthlyPrice} sim={sim} order={order} setParam={setParam}/>
       {/* ── 参数面板 ── */}
       <div>
         <div className="panel">
