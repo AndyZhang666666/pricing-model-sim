@@ -150,7 +150,7 @@ export default function Home() {
   return (
     <div className="wrap">
       <header className="top">
-        <a className="back" href="https://andyzhang666666.github.io/#projects">
+        <a className="back" href="/works/#project-pricing">
           ← Andy 的作品
         </a>
         <h1>Pricing Model Sim</h1>
